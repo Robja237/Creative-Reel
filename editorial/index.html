@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robert Jacobson | Broadcast &amp; Documentary Video Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090a0b;
+      --surface: #111315;
+      --surface-elevated: #16191d;
+      --card-border: #21262d;
+      --card-border-hover: #38424d;
+      --text-main: #f0f3f6;
+      --text-muted: #8b949e;
+      --text-dim: #545d68;
+      --meta: #58a6ff;
+      --accent: #2ea043;
+      --accent-glow: rgba(46, 160, 67, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 2.5rem 1.25rem 4rem;
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* HEADER & HERO */
+    header {
+      margin-bottom: 3.5rem;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 2.5rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background-color: var(--surface);
+      border: 1px solid var(--card-border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-glow);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.9); }
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.6rem;
+    }
+
+    .brand-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-family: 'Space Mono', monospace;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.65rem 1.15rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--text-main);
+      color: var(--bg);
+      border: 1px solid var(--text-main);
+    }
+
+    .btn-primary:hover {
+      background-color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--card-border-hover);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-elevated);
+      border-color: var(--text-muted);
+    }
+
+    /* CREDITS & CAREER BENCHMARKS */
+    .stack-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: 1px dashed var(--card-border);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+    }
+
+    @media (min-width: 900px) {
+      .stack-strip {
+        grid-template-columns: 1fr 1.35fr 1fr;
+        gap: 2rem;
+      }
+    }
+
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .stack-label {
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stack-val {
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* GRID CONTROLS / FILTER BAR */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 1rem;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background-color: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.4rem 0.85rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-main);
+      border-color: var(--card-border-hover);
+    }
+
+    .filter-btn.active {
+      background-color: var(--surface-elevated);
+      color: var(--meta);
+      border-color: var(--meta);
+      font-weight: 700;
+    }
+
+    .grid-meta-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+
+    /* VIDEO CARDS GRID */
+    .reel-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .reel-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .reel-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.25rem;
+      }
+    }
+
+    .video-card {
+      background-color: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, border-color 0.25s ease, opacity 0.3s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-border-hover);
+    }
+
+    .video-card.hidden {
+      display: none;
+    }
+
+    .player-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #000;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .player-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background-color: #000;
+    }
+
+    .runtime-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.78);
+      color: var(--text-main);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.2rem 0.45rem;
+      border-radius: 3px;
+      pointer-events: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: opacity 0.2s ease;
+      z-index: 2;
+    }
+
+    .card-info {
+      padding: 1.35rem 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      font-size: 0.72rem;
+    }
+
+    .meta-mono {
+      font-family: 'Space Mono', monospace;
+      color: var(--meta);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .meta-mono.tag-sub {
+      color: var(--text-dim);
+    }
+
+    .card-info h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.35;
+      min-height: 2.85rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .card-info p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* FOOTER & CONTACT */
+    footer {
+      margin-top: 5rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-left h4 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-left p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 480px;
+    }
+
+    .footer-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.4rem;
+    }
+
+    .footer-meta a {
+      color: var(--meta);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-meta a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .footer-meta {
+        align-items: flex-start;
+      }
+    }
+
+    /* FORMSPREE MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(9, 10, 11, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      background-color: var(--surface);
+      border: 1px solid var(--card-border-hover);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 520px;
+      padding: 2rem;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+      position: relative;
+      transform: translateY(12px);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-backdrop.active .modal-dialog {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .modal-close:hover {
+      color: var(--text-main);
+    }
+
+    .modal-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-header h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .modal-header p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-group label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background-color: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      color: var(--text-main);
+      padding: 0.75rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--meta);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-status {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      color: var(--accent);
+    }
+
+    .form-status.error {
+      display: block;
+      color: #f85149;
+    }
+    .stack-val { white-space: normal; line-height: 1.6; }
+    .status-dot { flex-shrink: 0; }
+    .stack-label, .meta-mono.tag-sub { color: #98a4b2; }
+    .card-top { flex-wrap: wrap; gap: .4rem; }
+    .video-card, .hero-top > div { min-width: 0; }
+    .brand-subtitle { text-wrap: balance; }
+    .card-info .credits { margin-top: auto; padding-top: 1rem; font-size: .89rem; color: #c3cdd8; line-height: 1.55; }
+    .credits strong { color: var(--meta); font-weight: 500; }
+    .modal-dialog { max-height: 90vh; overflow-y: auto; }
+    @media (min-width: 900px) { .stack-strip { grid-template-columns: 1fr 1.2fr 1.5fr; } }
+    @media (max-width: 540px) {
+      .filter-group { display: grid; grid-template-columns: 1fr; width: 100%; }
+      .filter-btn { text-align: left; white-space: normal; }
+      .hero-actions { flex-wrap: wrap; }
+      .status-badge { border-radius: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>Available for editorial, documentary and broadcast opportunities</span>
+      </div>
+
+      <div class="hero-top">
+        <div>
+          <h1 class="brand-title">Robert Jacobson</h1>
+          <p class="brand-subtitle">Broadcast &amp; Documentary Video Editor | Visual Producer</p>
+        </div>
+        <div class="hero-actions">
+          <a href="../Robert_Jacobson_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View Resume ↗</a>
+          <button type="button" class="btn btn-primary" id="openModalBtn">Get In Touch</button>
+        </div>
+      </div>
+
+      <div class="stack-strip">
+        <div class="stack-col">
+          <span class="stack-label">Editorial experience</span>
+          <span class="stack-val">20+ years in video production and editing</span>
+        </div>
+        <div class="stack-col">
+          <span class="stack-label">Broadcast journalism</span>
+          <span class="stack-val">Live news on deadline at WDSU • Interview-driven storytelling</span>
+        </div>
+        <div class="stack-col">
+          <span class="stack-label">Post-production</span>
+          <span class="stack-val">Feature-length documentary editing • Motion graphics and sound design • Premiere Pro and After Effects</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- INTERACTIVE DISCIPLINE FILTER -->
+    <div class="controls-bar">
+      <div class="filter-group">
+        <button class="filter-btn active" aria-pressed="true" data-filter="all">All Work</button>
+        <button class="filter-btn" aria-pressed="false" data-filter="broadcast">Broadcast &amp; Documentary</button>
+        <button class="filter-btn" aria-pressed="false" data-filter="motion">Motion Graphics</button>
+        <button class="filter-btn" aria-pressed="false" data-filter="commercial">Commercial</button>
+      </div>
+      <div class="grid-meta-count" id="projectCounter" aria-live="polite">06 PROJECTS</div>
+    </div>
+
+    <main class="reel-grid" id="reelGrid">
+      <article class="video-card" data-category="broadcast">
+        <div class="player-box">
+          <video aria-label="WDSU Feature — Chef Emeril Lagasse" controls controlsList="nodownload" playsinline preload="metadata" poster="https://pub-da7a6ccf230143998bba2709188649cb.r2.dev/thumb-06.jpg">
+            <source src="https://pub-da7a6ccf230143998bba2709188649cb.r2.dev/video-06.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+          <span class="runtime-badge">04:02</span>
+        </div>
+        <div class="card-info">
+          <div class="card-top">
+            <span class="meta-mono">// BROADCAST JOURNALISM</span>
+            <span class="meta-mono tag-sub">WDSU / NBC</span>
+          </div>
+          <h3>WDSU Feature — Chef Emeril Lagasse</h3>
+          <p>An interview with Chef Emeril Lagasse, intercut with field footage and natural sound.</p>
+          <p class="credits"><strong>Credits</strong> &nbsp;Sole video editor • Sound design • Motion graphics</p>
+        </div>
+      </article>
+
+      <article class="video-card" data-category="broadcast">
+        <div class="player-box">
+          <video aria-label="Original Motion Picture Soundtrack — Documentary Trailer" controls controlsList="nodownload" playsinline preload="metadata" poster="https://pub-da7a6ccf230143998bba2709188649cb.r2.dev/thumb-05.jpg">
+            <source src="https://pub-da7a6ccf230143998bba2709188649cb.r2.dev/video-05.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+          <span class="runtime-badge">02:10</span>
+        </div>
+        <div class="card-info">
+          <div class="card-top">
+            <span class="meta-mono">// DOCUMENTARY TRAILER</span>
+            <span class="meta-mono tag-sub">FEATURE FILM</span>
+          </div>
+          <h3>Original Motion Picture Soundtrack — Documentary Trailer</h3>
+          <p>Interviews with Kevin Bacon, Corey Feldman, Huey Lewis and Kenny Loggins introduce a documentary about the music of 1980s films.</p>
+          <p class="credits"><strong>Credits</strong> &nbsp;Sole video editor (trailer) • Sound design • Motion graphics • Thumbnail design</p>
+        </div>
+      </article>
+
+      <article class="video-card" data-category="broadcast">
+        <div class="player-box">
+          <video aria-label="WDSU Newsroom Pre-Pro Cold Open" controls controlsList="nodownload" playsinline preload="metadata" poster="https://pub-da7a6ccf230143998bba2709188649cb.r2.dev/thumb-04.jpg">
+            <source src="https://pub-da7a6ccf230143998bba2709188649cb.r2.dev/video-04.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+          <span class="runtime-badge">00:39</span>
+        </div>
+        <div class="card-info">
+          <div class="card-top">
+            <span class="meta-mono">// BROADCAST TEASER</span>
+            <span class="meta-mono tag-sub">WDSU NEWS 6</span>
+          </div>
+          <h3>WDSU Newsroom Pre-Pro Cold Open</h3>
+          <p>A prerecorded opening that previews the stories in a WDSU newscast.</p>
+          <p class="credits"><strong>Credits</strong> &nbsp;Video editing</p>
+        </div>
+      </article>
+
+      <article class="video-card" data-category="motion">
+        <div class="player-box">
+          <video aria-label="Primary Motion &amp; Visual Reel" controls controlsList="nodownload" playsinline preload="metadata" poster="https://pub-da7a6ccf230143998bba2709188649cb.r2.dev/thumb-01.jpg">
+            <source src="https://pub-da7a6ccf230143998bba2709188649cb.r2.dev/video-01.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+          <span class="runtime-badge">01:18</span>
+        </div>
+        <div class="card-info">
+          <div class="card-top">
+            <span class="meta-mono">// MOTION REEL</span>
+            <span class="meta-mono tag-sub">SHOWREEL</span>
+          </div>
+          <h3>Primary Motion &amp; Visual Reel</h3>
+          <p>A selection of commercial edits built around changes in rhythm, sound and movement.</p>
+          <p class="credits"><strong>Credits</strong> &nbsp;Video editing • Sound design</p>
+        </div>
+      </article>
+
+      <article class="video-card" data-category="motion">
+        <div class="player-box">
+          <video aria-label="SmartFi — FinTech Motion Graphics" controls controlsList="nodownload" playsinline preload="metadata" poster="https://pub-da7a6ccf230143998bba2709188649cb.r2.dev/thumb-03.jpg">
+            <source src="https://pub-da7a6ccf230143998bba2709188649cb.r2.dev/video-03.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+          <span class="runtime-badge">00:50</span>
+        </div>
+        <div class="card-info">
+          <div class="card-top">
+            <span class="meta-mono">// MOTION DESIGN & VFX</span>
+            <span class="meta-mono tag-sub">SMARTFI</span>
+          </div>
+          <h3>SmartFi — FinTech Motion Graphics</h3>
+          <p>A motion graphics piece created in After Effects for SmartFi.</p>
+          <p class="credits"><strong>Credits</strong> &nbsp;Motion graphics</p>
+        </div>
+      </article>
+
+      <article class="video-card" data-category="commercial">
+        <div class="player-box">
+          <video aria-label="Dream Cars Austin — Monthly Retail Spot" controls controlsList="nodownload" playsinline preload="metadata" poster="https://pub-da7a6ccf230143998bba2709188649cb.r2.dev/thumb-02.jpg">
+            <source src="https://pub-da7a6ccf230143998bba2709188649cb.r2.dev/video-02.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+          <span class="runtime-badge">00:29</span>
+        </div>
+        <div class="card-info">
+          <div class="card-top">
+            <span class="meta-mono">// AUTOMOTIVE COMMERCIAL</span>
+            <span class="meta-mono tag-sub">BROADCAST SPOT</span>
+          </div>
+          <h3>Dream Cars Austin — Monthly Retail Spot</h3>
+          <p>A character-driven commercial cut for comic timing in a 29-second spot.</p>
+          <p class="credits"><strong>Credits</strong> &nbsp;Video editing</p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="footer-left">
+        <h4>Editorial, documentary and broadcast work</h4>
+        <p>Get in touch about a newsroom position or an upcoming production.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Robert Jacobson &bull; New Orleans, LA</span>
+        <span>Direct: <a href="#contactModal" id="footerContactBtn">Direct Message Form ↗</a></span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FORMSPREE MODAL -->
+  <div class="modal-backdrop" id="contactModal">
+    <div class="modal-dialog">
+      <button aria-label="Close contact form" type="button" class="modal-close" id="closeModalBtn">&times;</button>
+      <div class="modal-header">
+        <h3>Contact Robert Jacobson</h3>
+        <p>Tell me about the role or production you have in mind.</p>
+      </div>
+
+      <form id="contactForm" action="https://formspree.io/f/mwllvkdb" method="POST">
+        <div class="form-group">
+          <label for="name">Name / Organization</label>
+          <input type="text" id="name" name="name" required placeholder="Your name or organization">
+        </div>
+        <div class="form-group">
+          <label for="email">Direct Email</label>
+          <input type="email" id="email" name="email" required placeholder="producer@domain.com">
+        </div>
+        <div class="form-group">
+          <label for="message">Role or project</label>
+          <textarea id="message" name="message" required placeholder="Brief project summary, deliverables, and estimated target dates..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.85rem;" id="submitBtn">Send Direct Message</button>
+        <div class="form-status" id="formStatus"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 1. Single-Audio Playback Policy (Pause others when one plays)
+    const videos = document.querySelectorAll('video');
+    videos.forEach(video => {
+      video.addEventListener('play', () => {
+        const badge = video.parentElement.querySelector('.runtime-badge');
+        if (badge) badge.style.opacity = '0';
+
+        videos.forEach(otherVideo => {
+          if (otherVideo !== video) {
+            otherVideo.pause();
+          }
+        });
+      });
+
+      video.addEventListener('pause', () => {
+        const badge = video.parentElement.querySelector('.runtime-badge');
+        if (badge && video.currentTime === 0) badge.style.opacity = '1';
+      });
+    });
+
+    // 2. Global Escape key stops all playing videos and closes modal
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        videos.forEach(v => v.pause());
+        closeModal();
+      }
+    });
+
+    // 3. Interactive Category Filter System
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.video-card');
+    const counter = document.getElementById('projectCounter');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        cards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+            const cardVideo = card.querySelector('video');
+            if (cardVideo) cardVideo.pause();
+          }
+        });
+
+        const total = [...cards].filter(card => !card.classList.contains('hidden')).length;
+        counter.textContent = String(total).padStart(2, '0') + (total === 1 ? ' PROJECT' : ' PROJECTS');
+        filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+
+    // 4. Formspree Modal Logic
+    const modal = document.getElementById('contactModal');
+    const openBtn = document.getElementById('openModalBtn');
+    const footerBtn = document.getElementById('footerContactBtn');
+    const closeBtn = document.getElementById('closeModalBtn');
+    const form = document.getElementById('contactForm');
+    const statusDiv = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function openModal() {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    openBtn.addEventListener('click', openModal);
+    if (footerBtn) footerBtn.addEventListener('click', e => { e.preventDefault(); openModal(); });
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // 5. AJAX Formspree Submission
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'TRANSMITTING...';
+      statusDiv.className = 'form-status';
+      statusDiv.style.display = 'none';
+
+      const data = new FormData(form);
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          form.reset();
+          statusDiv.className = 'form-status success';
+          statusDiv.textContent = 'MESSAGE SENT SUCCESSFULLY. TALK SOON.';
+          submitBtn.textContent = 'MESSAGE SENT';
+          setTimeout(() => {
+            closeModal();
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'SEND DIRECT MESSAGE';
+            statusDiv.style.display = 'none';
+          }, 2400);
+        } else {
+          const resData = await response.json();
+          statusDiv.className = 'form-status error';
+          statusDiv.textContent = resData.errors ? resData.errors.map(err => err.message).join(', ') : 'SUBMISSION ERROR. PLEASE TRY AGAIN.';
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'RETRY';
+        }
+      } catch (err) {
+        statusDiv.className = 'form-status error';
+        statusDiv.textContent = 'NETWORK ERROR. PLEASE CHECK CONNECTION.';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'RETRY';
+      }
+    });
+  </script>
+</body>
+</html>
